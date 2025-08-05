@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About | Laptop Price Prediction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; background:#f4f7fb; color:#23395d; }
+    header, footer { background:#23395d; color:#fff; }
+    nav { display:flex; gap:28px; justify-content:center; padding:16px; }
+    nav a { color:#e8eaf6; text-decoration:none; font-weight:600; transition:.2s; }
+    nav a:hover { color:#fbc02d; }
+    .container { max-width:680px; margin:48px auto 48px auto; background:#fff; border-radius:8px; padding:44px 32px; box-shadow:0 4px 24px rgba(35,57,93,0.09);}
+    h1 { margin-top:0; font-size:2.4em; color:#204477; }
+    h2 { color:#204477; }
+    ul { margin-top:24px; line-height:1.6; }
+    footer { text-align:center; font-size:1em; padding:16px 0 10px 0; margin-top:36px;}
+    @media (max-width: 800px) { .container {padding:18px 9px;} nav {gap:14px;} }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('predict') }}">Prediction Tool</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <h1>About This Project</h1>
+    <p>
+      This web application predicts laptop prices using an advanced machine learning model trained on real industry data. Designed for students, professionals, and sellers, it helps you make smarter pricing decisions in the laptop market.
+    </p>
+    <ul>
+      <li><strong>Inputs:</strong> Laptop brand, processor type, number of ratings, and reviews</li>
+      <li><strong>Output:</strong> Predicted price category or estimate</li>
+      <li><strong>Technology:</strong> Modern web technologies and a Decision Tree Classifier backend</li>
+    </ul>
+    <h2>Why Use This Tool?</h2>
+    <p>
+      Quickly estimate fair laptop prices and understand what market factors affect value—instantly and at no cost.
+    </p>
+  </div>
+  <footer>
+    &copy; 2025 Laptop Price Predictor &mdash; Smart pricing powered by data science
+  </footer>
+</body>
+</html>

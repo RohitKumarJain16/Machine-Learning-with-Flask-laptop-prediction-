@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediction Tool | Laptop Price Prediction</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; background:#f4f7fb; color:#23395d; }
+    header, footer { background:#23395d; color:#fff; }
+    nav { display:flex; gap:27px; justify-content:center; padding:18px; }
+    nav a { color:#e8eaf6; text-decoration:none; font-weight:600; transition:.2s; }
+    nav a:hover { color:#fbc02d; }
+    .container { max-width:522px; margin:48px auto; background:#fff; border-radius:8px; padding:44px 34px; box-shadow:0 4px 24px rgba(35,57,93,0.09);}
+    h1 { color:#204477; margin-top:0;}
+    form { margin-top:32px; }
+    label { margin:18px 0 7px 0; display:block; font-weight:500; }
+    input { width:95%; padding:9px; font-size:1.11em; border:1.5px solid #bfc7d7; border-radius:5px; box-sizing:border-box;}
+    input:focus { border-color:#fbc02d; outline:none;}
+    button { padding:12px 28px; background:#204477; color:#fff; border:none; border-radius:5px; font-size:1.13em; font-weight:600; margin-top:23px; cursor:pointer; transition:.17s;}
+    button:hover { background:#18305a;}
+    .prediction-result { margin-top:38px; background:#e8f5e9; border-left:4px solid #47a447; padding:16px 22px; border-radius:6px; font-size:1.17em;}
+    @media (max-width:700px){ .container{padding:13px 6px;} nav{gap:10px;} }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About</a>
+      <a href="{{ url_for('predict') }}">Prediction Tool</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <h1>Laptop Price Prediction Tool</h1>
+   <form method="POST" action="{{ url_for('predict') }}">
+    <label for="brand">Laptop Brand (numeric code):</label>
+    <input type="number" id="brand" name="brand" required>
+
+    <label for="processor_brand">Processor Brand (numeric code):</label>
+    <input type="number" id="processor_brand" name="processor_brand" required>
+
+    <label for="number_of_ratings">Number of Ratings:</label>
+    <input type="number" id="number_of_ratings" name="number_of_ratings" required>
+
+    <label for="number_of_reviews">Number of Reviews:</label>
+    <input type="number" id="number_of_reviews" name="number_of_reviews" required>
+
+    <button type="submit">Predict Laptop Price</button>
+</form>
+
+    {% if predicted_price %}
+      <div class="prediction-result">
+        <strong>Prediction Result:</strong><br>
+        {{ predicted_price }}
+      </div>
+    {% endif %}
+  </div>
+  <footer>
+    &copy; 2025 Laptop Price Predictor &mdash; Powered by machine learning
+  </footer>
+</body>
+</html>
